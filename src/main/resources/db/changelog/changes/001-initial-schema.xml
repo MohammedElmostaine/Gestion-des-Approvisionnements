@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="001-create-fournisseurs-table" author="system">
+        <comment>Création de la table fournisseurs</comment>
+
+        <createTable tableName="fournisseurs">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="societe" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="adresse" type="VARCHAR(500)"/>
+            <column name="contact" type="VARCHAR(100)"/>
+            <column name="email" type="VARCHAR(100)"/>
+            <column name="telephone" type="VARCHAR(20)"/>
+            <column name="ville" type="VARCHAR(100)"/>
+            <column name="code_postal" type="VARCHAR(10)"/>
+            <column name="pays" type="VARCHAR(50)" defaultValue="Maroc"/>
+            <column name="ice" type="VARCHAR(15)">
+                <constraints unique="true"/>
+            </column>
+            <column name="actif" type="BOOLEAN" defaultValueBoolean="true"/>
+            <column name="commentaires" type="VARCHAR(1000)"/>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="fournisseurs" indexName="idx_fournisseur_email">
+            <column name="email"/>
+        </createIndex>
+
+        <createIndex tableName="fournisseurs" indexName="idx_fournisseur_ice">
+            <column name="ice"/>
+        </createIndex>
+
+        <createIndex tableName="fournisseurs" indexName="idx_fournisseur_societe">
+            <column name="societe"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="002-create-produits-table" author="system">
+        <comment>Création de la table produits</comment>
+
+        <createTable tableName="produits">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nom" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="categorie" type="VARCHAR(100)"/>
+            <column name="prix_unitaire" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="stock_minimum" type="INTEGER" defaultValueNumeric="0"/>
+            <column name="stock_actuel" type="INTEGER" defaultValueNumeric="0"/>
+            <column name="unite_mesure" type="VARCHAR(20)" defaultValue="unité"/>
+            <column name="actif" type="BOOLEAN" defaultValueBoolean="true"/>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="produits" indexName="idx_produit_reference">
+            <column name="reference"/>
+        </createIndex>
+
+        <createIndex tableName="produits" indexName="idx_produit_nom">
+            <column name="nom"/>
+        </createIndex>
+
+        <createIndex tableName="produits" indexName="idx_produit_categorie">
+            <column name="categorie"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="003-create-commandes-fournisseur-table" author="system">
+        <comment>Création de la table commandes_fournisseur</comment>
+
+        <createTable tableName="commandes_fournisseur">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="numero_commande" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="date_commande" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_livraison_prevue" type="DATE"/>
+            <column name="date_livraison_effective" type="DATE"/>
+            <column name="statut" type="VARCHAR(20)" defaultValue="EN_ATTENTE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant_total" type="DECIMAL(15,2)"/>
+            <column name="commentaires" type="VARCHAR(1000)"/>
+            <column name="fournisseur_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="commandes_fournisseur"
+            baseColumnNames="fournisseur_id"
+            referencedTableName="fournisseurs"
+            referencedColumnNames="id"
+            constraintName="fk_commande_fournisseur"/>
+
+        <createIndex tableName="commandes_fournisseur" indexName="idx_commande_numero">
+            <column name="numero_commande"/>
+        </createIndex>
+
+        <createIndex tableName="commandes_fournisseur" indexName="idx_commande_date">
+            <column name="date_commande"/>
+        </createIndex>
+
+        <createIndex tableName="commandes_fournisseur" indexName="idx_commande_statut">
+            <column name="statut"/>
+        </createIndex>
+
+        <createIndex tableName="commandes_fournisseur" indexName="idx_commande_fournisseur">
+            <column name="fournisseur_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="004-create-lignes-commande-fournisseur-table" author="system">
+        <comment>Création de la table lignes_commande_fournisseur</comment>
+
+        <createTable tableName="lignes_commande_fournisseur">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="quantite" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prix_unitaire" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant_ligne" type="DECIMAL(15,2)"/>
+            <column name="commentaires" type="VARCHAR(500)"/>
+            <column name="commande_fournisseur_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="produit_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="lignes_commande_fournisseur"
+            baseColumnNames="commande_fournisseur_id"
+            referencedTableName="commandes_fournisseur"
+            referencedColumnNames="id"
+            constraintName="fk_ligne_commande_fournisseur"/>
+
+        <addForeignKeyConstraint
+            baseTableName="lignes_commande_fournisseur"
+            baseColumnNames="produit_id"
+            referencedTableName="produits"
+            referencedColumnNames="id"
+            constraintName="fk_ligne_produit"/>
+
+        <createIndex tableName="lignes_commande_fournisseur" indexName="idx_ligne_commande">
+            <column name="commande_fournisseur_id"/>
+        </createIndex>
+
+        <createIndex tableName="lignes_commande_fournisseur" indexName="idx_ligne_produit">
+            <column name="produit_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
