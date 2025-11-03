@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="002-insert-sample-data" author="system">
+        <comment>Insertion de données d'exemple</comment>
+
+        <!-- Insertion de fournisseurs exemple -->
+        <insert tableName="fournisseurs">
+            <column name="societe" value="ACME Corporation"/>
+            <column name="adresse" value="123 Rue de la République"/>
+            <column name="contact" value="Jean Dupont"/>
+            <column name="email" value="contact@acme-corp.com"/>
+            <column name="telephone" value="+33-1-23-45-67-89"/>
+            <column name="ville" value="Paris"/>
+            <column name="code_postal" value="75001"/>
+            <column name="pays" value="France"/>
+            <column name="ice" value="FR123456789"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="commentaires" value="Fournisseur principal pour les équipements informatiques"/>
+        </insert>
+
+        <insert tableName="fournisseurs">
+            <column name="societe" value="TechnoPlus SARL"/>
+            <column name="adresse" value="Avenue Mohammed V"/>
+            <column name="contact" value="Ahmed Benali"/>
+            <column name="email" value="ahmed@technoplus.ma"/>
+            <column name="telephone" value="+212-5-22-33-44-55"/>
+            <column name="ville" value="Casablanca"/>
+            <column name="code_postal" value="20000"/>
+            <column name="pays" value="Maroc"/>
+            <column name="ice" value="MA987654321"/>
+            <column name="actif" valueBoolean="true"/>
+            <column name="commentaires" value="Spécialisé dans les composants électroniques"/>
+        </insert>
+
+        <!-- Insertion de produits exemple -->
+        <insert tableName="produits">
+            <column name="nom" value="Ordinateur Portable Dell Latitude 7420"/>
+            <column name="reference" value="DELL-LAT-7420"/>
+            <column name="description" value="Ordinateur portable professionnel 14 pouces, Intel Core i5, 8GB RAM, 256GB SSD"/>
+            <column name="categorie" value="INFORMATIQUE"/>
+            <column name="prix_unitaire" value="1299.99"/>
+            <column name="stock_minimum" value="5"/>
+            <column name="stock_actuel" value="12"/>
+            <column name="unite_mesure" value="unité"/>
+            <column name="actif" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="produits">
+            <column name="nom" value="Écran Dell UltraSharp 27"/>
+            <column name="reference" value="DELL-U2723QE"/>
+            <column name="description" value="Écran 27 pouces 4K IPS, USB-C, pivot"/>
+            <column name="categorie" value="PERIPHERIQUE"/>
+            <column name="prix_unitaire" value="599.99"/>
+            <column name="stock_minimum" value="3"/>
+            <column name="stock_actuel" value="8"/>
+            <column name="unite_mesure" value="unité"/>
+            <column name="actif" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="produits">
+            <column name="nom" value="Clavier Logitech MX Keys"/>
+            <column name="reference" value="LOG-MX-KEYS"/>
+            <column name="description" value="Clavier sans fil rétroéclairé pour professionnels"/>
+            <column name="categorie" value="PERIPHERIQUE"/>
+            <column name="prix_unitaire" value="99.99"/>
+            <column name="stock_minimum" value="10"/>
+            <column name="stock_actuel" value="25"/>
+            <column name="unite_mesure" value="unité"/>
+            <column name="actif" valueBoolean="true"/>
+        </insert>
+
+        <!-- Insertion de commandes exemple -->
+        <insert tableName="commandes_fournisseur">
+            <column name="numero_commande" value="CMD-2025-001"/>
+            <column name="date_commande" value="2025-11-01"/>
+            <column name="date_livraison_prevue" value="2025-11-15"/>
+            <column name="statut" value="EN_ATTENTE"/>
+            <column name="montant_total" value="2899.97"/>
+            <column name="commentaires" value="Commande urgente pour renouvellement du parc informatique"/>
+            <column name="fournisseur_id" value="1"/>
+        </insert>
+
+        <insert tableName="commandes_fournisseur">
+            <column name="numero_commande" value="CMD-2025-002"/>
+            <column name="date_commande" value="2025-11-02"/>
+            <column name="date_livraison_prevue" value="2025-11-20"/>
+            <column name="statut" value="VALIDEE"/>
+            <column name="montant_total" value="1199.98"/>
+            <column name="commentaires" value="Commande périphériques bureau"/>
+            <column name="fournisseur_id" value="2"/>
+        </insert>
+
+        <!-- Insertion de lignes de commande exemple -->
+        <insert tableName="lignes_commande_fournisseur">
+            <column name="quantite" value="2"/>
+            <column name="prix_unitaire" value="1299.99"/>
+            <column name="montant_ligne" value="2599.98"/>
+            <column name="commentaires" value="Pour les nouveaux développeurs"/>
+            <column name="commande_fournisseur_id" value="1"/>
+            <column name="produit_id" value="1"/>
+        </insert>
+
+        <insert tableName="lignes_commande_fournisseur">
+            <column name="quantite" value="1"/>
+            <column name="prix_unitaire" value="599.99"/>
+            <column name="montant_ligne" value="599.99"/>
+            <column name="commentaires" value="Écran supplémentaire pour salle de réunion"/>
+            <column name="commande_fournisseur_id" value="1"/>
+            <column name="produit_id" value="2"/>
+        </insert>
+
+        <insert tableName="lignes_commande_fournisseur">
+            <column name="quantite" value="2"/>
+            <column name="prix_unitaire" value="599.99"/>
+            <column name="montant_ligne" value="1199.98"/>
+            <column name="commentaires" value="Écrans pour postes de travail"/>
+            <column name="commande_fournisseur_id" value="2"/>
+            <column name="produit_id" value="2"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
