@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="003-update-tables-structure" author="system">
+        <comment>Mise à jour des tables existantes et création des nouvelles entités</comment>
+
+        <!-- Mise à jour de la table produits -->
+        <createTable tableName="produits">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nom" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="prix_unitaire" type="DECIMAL(15,4)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="categorie" type="VARCHAR(100)"/>
+            <column name="stock_actuel" type="INTEGER" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cout_unitaire" type="DECIMAL(15,4)"/>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Mise à jour de la table commande_fournisseur -->
+        <renameTable oldTableName="commandes_fournisseur" newTableName="commande_fournisseur"/>
+
+        <!-- Ajout de colonnes si nécessaires dans commande_fournisseur -->
+        <addColumn tableName="commande_fournisseur">
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </addColumn>
+
+        <!-- Modification de la précision du montant_total -->
+        <modifyDataType tableName="commande_fournisseur" columnName="montant_total" newDataType="DECIMAL(15,4)"/>
+
+        <!-- Création de la table commande_produit (relation ManyToMany avec quantité) -->
+        <createTable tableName="commande_produit">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="quantite" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prix_unitaire" type="DECIMAL(15,4)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant_ligne" type="DECIMAL(15,4)"/>
+            <column name="commande_fournisseur_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="produit_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_modification" type="TIMESTAMP"/>
+        </createTable>
+
+        <!-- Création de la table mouvement_stock -->
+        <createTable tableName="mouvement_stock">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="date_mouvement" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantite" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cout_unitaire_applique" type="DECIMAL(15,4)"/>
+            <column name="commentaire" type="VARCHAR(500)"/>
+            <column name="produit_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="commande_fournisseur_id" type="BIGINT"/>
+            <column name="date_creation" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Ajout des clés étrangères -->
+        <addForeignKeyConstraint
+            baseTableName="commande_produit"
+            baseColumnNames="commande_fournisseur_id"
+            referencedTableName="commande_fournisseur"
+            referencedColumnNames="id"
+            constraintName="fk_commande_produit_commande"/>
+
+        <addForeignKeyConstraint
+            baseTableName="commande_produit"
+            baseColumnNames="produit_id"
+            referencedTableName="produits"
+            referencedColumnNames="id"
+            constraintName="fk_commande_produit_produit"/>
+
+        <addForeignKeyConstraint
+            baseTableName="mouvement_stock"
+            baseColumnNames="produit_id"
+            referencedTableName="produits"
+            referencedColumnNames="id"
+            constraintName="fk_mouvement_produit"/>
+
+        <addForeignKeyConstraint
+            baseTableName="mouvement_stock"
+            baseColumnNames="commande_fournisseur_id"
+            referencedTableName="commande_fournisseur"
+            referencedColumnNames="id"
+            constraintName="fk_mouvement_commande"/>
+
+        <!-- Création des index pour les performances -->
+        <createIndex tableName="produits" indexName="idx_produit_nom">
+            <column name="nom"/>
+        </createIndex>
+
+        <createIndex tableName="produits" indexName="idx_produit_categorie">
+            <column name="categorie"/>
+        </createIndex>
+
+        <createIndex tableName="commande_produit" indexName="idx_commande_produit_commande">
+            <column name="commande_fournisseur_id"/>
+        </createIndex>
+
+        <createIndex tableName="commande_produit" indexName="idx_commande_produit_produit">
+            <column name="produit_id"/>
+        </createIndex>
+
+        <createIndex tableName="mouvement_stock" indexName="idx_mouvement_date">
+            <column name="date_mouvement"/>
+        </createIndex>
+
+        <createIndex tableName="mouvement_stock" indexName="idx_mouvement_type">
+            <column name="type"/>
+        </createIndex>
+
+        <createIndex tableName="mouvement_stock" indexName="idx_mouvement_produit">
+            <column name="produit_id"/>
+        </createIndex>
+
+        <createIndex tableName="mouvement_stock" indexName="idx_mouvement_commande">
+            <column name="commande_fournisseur_id"/>
+        </createIndex>
+
+    </changeSet>
+
+    <changeSet id="004-insert-sample-products-and-movements" author="system">
+        <comment>Insertion de données d'exemple pour les nouveaux produits et mouvements</comment>
+
+        <!-- Insertion de produits exemple -->
+        <insert tableName="produits">
+            <column name="nom" value="Ordinateur Portable Dell Latitude 7420"/>
+            <column name="description" value="Ordinateur portable professionnel 14 pouces, Intel Core i5, 8GB RAM, 256GB SSD"/>
+            <column name="prix_unitaire" value="1299.99"/>
+            <column name="categorie" value="INFORMATIQUE"/>
+            <column name="stock_actuel" value="12"/>
+            <column name="cout_unitaire" value="1250.00"/>
+        </insert>
+
+        <insert tableName="produits">
+            <column name="nom" value="Écran Dell UltraSharp 27"/>
+            <column name="description" value="Écran 27 pouces 4K IPS, USB-C, pivot"/>
+            <column name="prix_unitaire" value="599.99"/>
+            <column name="categorie" value="PERIPHERIQUE"/>
+            <column name="stock_actuel" value="8"/>
+            <column name="cout_unitaire" value="550.00"/>
+        </insert>
+
+        <insert tableName="produits">
+            <column name="nom" value="Clavier Logitech MX Keys"/>
+            <column name="description" value="Clavier sans fil rétroéclairé pour professionnels"/>
+            <column name="prix_unitaire" value="99.99"/>
+            <column name="categorie" value="PERIPHERIQUE"/>
+            <column name="stock_actuel" value="25"/>
+            <column name="cout_unitaire" value="75.00"/>
+        </insert>
+
+        <!-- Insertion de relations commande_produit -->
+        <insert tableName="commande_produit">
+            <column name="quantite" value="2"/>
+            <column name="prix_unitaire" value="1299.99"/>
+            <column name="montant_ligne" value="2599.98"/>
+            <column name="commande_fournisseur_id" value="1"/>
+            <column name="produit_id" value="1"/>
+        </insert>
+
+        <insert tableName="commande_produit">
+            <column name="quantite" value="1"/>
+            <column name="prix_unitaire" value="599.99"/>
+            <column name="montant_ligne" value="599.99"/>
+            <column name="commande_fournisseur_id" value="1"/>
+            <column name="produit_id" value="2"/>
+        </insert>
+
+        <insert tableName="commande_produit">
+            <column name="quantite" value="5"/>
+            <column name="prix_unitaire" value="99.99"/>
+            <column name="montant_ligne" value="499.95"/>
+            <column name="commande_fournisseur_id" value="2"/>
+            <column name="produit_id" value="3"/>
+        </insert>
+
+        <!-- Insertion de mouvements de stock exemple -->
+        <insert tableName="mouvement_stock">
+            <column name="date_mouvement" value="2025-11-01T09:00:00"/>
+            <column name="type" value="ENTREE"/>
+            <column name="quantite" value="10"/>
+            <column name="cout_unitaire_applique" value="1250.00"/>
+            <column name="commentaire" value="Réception commande CMD-2025-001"/>
+            <column name="produit_id" value="1"/>
+            <column name="commande_fournisseur_id" value="1"/>
+        </insert>
+
+        <insert tableName="mouvement_stock">
+            <column name="date_mouvement" value="2025-11-01T09:30:00"/>
+            <column name="type" value="ENTREE"/>
+            <column name="quantite" value="5"/>
+            <column name="cout_unitaire_applique" value="550.00"/>
+            <column name="commentaire" value="Réception commande CMD-2025-001"/>
+            <column name="produit_id" value="2"/>
+            <column name="commande_fournisseur_id" value="1"/>
+        </insert>
+
+        <insert tableName="mouvement_stock">
+            <column name="date_mouvement" value="2025-11-02T14:15:00"/>
+            <column name="type" value="SORTIE"/>
+            <column name="quantite" value="2"/>
+            <column name="cout_unitaire_applique" value="1250.00"/>
+            <column name="commentaire" value="Livraison client ABC"/>
+            <column name="produit_id" value="1"/>
+        </insert>
+
+        <insert tableName="mouvement_stock">
+            <column name="date_mouvement" value="2025-11-02T16:00:00"/>
+            <column name="type" value="AJUSTEMENT"/>
+            <column name="quantite" value="-1"/>
+            <column name="cout_unitaire_applique" value="550.00"/>
+            <column name="commentaire" value="Ajustement inventaire - écran endommagé"/>
+            <column name="produit_id" value="2"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
