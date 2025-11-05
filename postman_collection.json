@@ -1,0 +1,325 @@
+{
+	"info": {
+		"_postman_id": "a8a0b0d0-c0a0-4a0a-a0a0-a0a0a0a0a0a0",
+		"name": "Gestion Commandes Fournisseurs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Fournisseurs",
+			"item": [
+				{
+					"name": "Lister tous les fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs?page=0&size=10&sortBy=societe&sortDir=asc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "societe"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Rechercher des fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/search?q=ACME",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "ACME"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtenir un fournisseur par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Créer un nouveau fournisseur",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"societe\": \"Fournisseur Test\",\n    \"adresse\": \"123 Rue de l'Exemple\",\n    \"contact\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"telephone\": \"0123456789\",\n    \"ville\": \"Paris\",\n    \"ice\": \"ICE123456789\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mettre à jour un fournisseur",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"societe\": \"Fournisseur Test Mis à Jour\",\n    \"adresse\": \"456 Avenue de l'Exemple\",\n    \"contact\": \"Jane Doe\",\n    \"email\": \"jane.doe@example.com\",\n    \"telephone\": \"0987654321\",\n    \"ville\": \"Lyon\",\n    \"ice\": \"ICE987654321\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Désactiver un fournisseur",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activer un fournisseur",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/1/activate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"1",
+								"activate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtenir les fournisseurs actifs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/actifs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"actifs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Statistiques des fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/fournisseurs/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"fournisseurs",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Application Info",
+			"item": [
+				{
+					"name": "Informations sur l'application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/info",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Statut de l'application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Énumérations disponibles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/enums",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"enums"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Configuration actuelle",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/config",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"config"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "admin123",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "admin",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}
+
